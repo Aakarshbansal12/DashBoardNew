@@ -1,12 +1,12 @@
 var DataTypes = require("sequelize").DataTypes;
-var _contact_us = require("./contact_us");
+var _user = require("./user");
 
 function initModels(sequelize) {
-  var contact_us = _contact_us(sequelize, DataTypes);
+  var user = _user(sequelize, DataTypes);
 
 
   return {
-    contact_us,
+    user,
   };
 }
 module.exports = initModels;

@@ -126,7 +126,29 @@ module.exports = {
             console.log("APEX CHART ERROR:", error);
             return res.status(500).json({ message: "Server Error", error });
         }
+    },
+    bookingApexChart: async (req, res) => {
+        try {
+            const [rows] = await db.sequelize.query(`
+            SELECT 
+                DATE_FORMAT(createdAt, '%Y-%m') AS month,
+                COUNT(*) AS count
+            FROM \`booking\`
+            GROUP BY DATE_FORMAT(createdAt, '%Y-%m')
+            ORDER BY month;
+        `);
+
+            const months = rows.map(r => r.month);
+            const counts = rows.map(r => r.count);
+
+            return res.json({ months, counts });
+
+        } catch (error) {
+            console.log("BOOKING APEX CHART ERROR:", error);
+            return res.status(500).json({ message: "Server Error", error });
+        }
     }
+
 
 
 }

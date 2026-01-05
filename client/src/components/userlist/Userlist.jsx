@@ -5,44 +5,35 @@ import Swal from 'sweetalert2';
 import { Edit, Trash, Eye } from 'react-feather'
 import { toast } from 'react-toastify';
 import { ToastContainer } from 'react-toastify';
-import { axiosInstance, BASE_URL } from "../Config";
+import { BASE_URL } from "../Config";
+import { deleteUser, fetchUsers } from "../../redux/userSlice";
+import { updateUserStatus } from "../../redux/userSlice";
+import { useDispatch, useSelector } from "react-redux";
 import ResponsivePagination from 'react-responsive-pagination';
 
-
 const Userlist = () => {
-  const [users, setUsers] = useState([]);
-  const [isToastVisible, setToastVisible] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 5;
-  const totalPages = Math.ceil(users.length / itemsPerPage);
-  const indexOfLastItem = currentPage * itemsPerPage;
-  const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentItems = users.slice(indexOfFirstItem, indexOfLastItem);
+
+  const [page, setPage] = useState(1);
+  const dispatch = useDispatch();
+  const { data, loading, error, totalPages } = useSelector((state) => state.posts);
+
+  useEffect(() => {
+    dispatch(fetchUsers({ page, limit: 2 }));
+  }, [dispatch, page]);
 
   const navigate = useNavigate();
+
   const handleView = (id) => {
     navigate(`/viewUser/${id}`);
   };
-
   const handleUpdate = (id) => {
     navigate(`/updateUser/${id}`);
   };
-
-  const fetchData = async () => {
-    try {
-      const res = await axiosInstance.get("/getAllUser");
-      setUsers(res.data);
-
-    } catch (error) {
-      console.error("Error fetching data:", error);
-    }
-  }
-
-  useEffect(() => {
-    fetchData();
-  }, [])
-  
-  const handleDelete = async (id) => {
+  const handleStatusToggle = (id) => {
+    dispatch(updateUserStatus(id));
+    toast.success("User Status Updated Successfully");
+  };
+  const handleDelete = (id) => {
     const swalWithBootstrapButtons = Swal.mixin({
       customClass: {
         confirmButton: "btn btn-success mx-2",
@@ -64,9 +55,8 @@ const Userlist = () => {
       .then(async (result) => {
         if (result.isConfirmed) {
           try {
-            await axiosInstance.post(`/deleteUser/${id}`);
-
-            setUsers((prevUsers) => prevUsers.filter((user) => user.id !== id));
+            //  USE REDUX — NOT AXIOS DIRECTLY
+            await dispatch(deleteUser(id));
 
             swalWithBootstrapButtons.fire({
               title: "Deleted!",
@@ -75,6 +65,7 @@ const Userlist = () => {
             });
           } catch (error) {
             console.error("Error deleting user:", error);
+
             swalWithBootstrapButtons.fire({
               title: "Error!",
               text: "Failed to delete user.",
@@ -84,36 +75,25 @@ const Userlist = () => {
         } else if (result.dismiss === Swal.DismissReason.cancel) {
           swalWithBootstrapButtons.fire({
             title: "Cancelled",
-            text: "Your data is safe :)",
+            text: "User was not deleted.",
             icon: "error",
           });
         }
       });
   };
-  const handleStatusToggle = async (id) => {
-    try {
-      const res = await axiosInstance.post(`/updateStatus/${id}`);
 
-      if (res.data && res.data.status !== undefined) {
-        setUsers((prevData) =>
-          prevData.map((user) =>
-            user.id === id ? { ...user, status: String(res.data.status) } : user
-          )
-        );
-        if (!isToastVisible) {
-          setToastVisible(true);
-          toast.success("User Status Updated Successfully", {
-            onClose: () => setToastVisible(false),
-          });
-        }
-      }
-    } catch (error) {
-      console.error('Error in handleStatusToggle:', error);
-    }
-  };
-
+  {
+    loading && (
+      <div className="text-center my-3">
+        <h6>Loading...</h6>
+      </div>
+    )
+  }
+  
+  if (error) return <h2>{error}</h2>;
   return (
     <>
+
       <div className="container-fluid">
         <div className="row">
           <div className="col-12">
@@ -146,12 +126,12 @@ const Userlist = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {currentItems.map((user, index) => {
+                      {data.map((user, index) => {
                         return (
                           <tr key={user.id}>
                             <td className="align-middle text-center">
                               <p className="text-xs text-secondary mb-0 ml-3">
-                                {(currentPage - 1) * itemsPerPage + (index + 1)}
+                                {(index + 1)}
                               </p>
                             </td>
                             <td>
@@ -217,9 +197,9 @@ const Userlist = () => {
             </div>
             <div className="d-flex justify-content-center mt-3">
               <ResponsivePagination
-                current={currentPage}
+                current={page}
                 total={totalPages}
-                onPageChange={setCurrentPage}
+                onPageChange={(p) => setPage(p)}
               />
             </div>
           </div>

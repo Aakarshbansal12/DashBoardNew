@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import { axiosInstance } from './Config';
-import ApexCharts from "./ApexCharts";
+import ApexCharts from "./apexcharts/ApexCharts";
+import BookingApexChart from './apexcharts/BookingApexChart';
 
 
 
@@ -145,22 +146,9 @@ const DashBoard = () => {
         <div className="col-lg-6 col-md-6 mt-4 mb-4">
           <div className="card">
             <div className="card-body">
-              {/* <h6 className="mb-0">Daily Users Added</h6>
-              <p className="text-sm">Last Campaign Performance</p> */}
-
-              {/* <div className="pe-2">
-                <div className="chart">
-                     
-                </div>
-              </div> */}
-              <ApexCharts />
-
-              {/* <hr className="dark horizontal" /> */}
-
-              {/* <div className="d-flex">
-                <i className="material-symbols-rounded text-sm my-auto me-1">schedule</i>
-                <p className="mb-0 text-sm">campaign sent 2 days ago</p>
-              </div> */}
+              <div className="chart-wrapper" style={{ height: 320 }}>
+                <ApexCharts height={320} />
+              </div>
             </div>
           </div>
         </div>
@@ -168,7 +156,7 @@ const DashBoard = () => {
         <div class="col-lg-6 col-md-6 mt-4 mb-4">
           <div class="card ">
             <div class="card-body">
-              <h6 class="mb-0 "> Daily Sales </h6>
+              {/* <h6 class="mb-0 "> Daily Sales </h6>
               <p class="text-sm "> (<span class="font-weight-bolder">+15%</span>) increase in today sales. </p>
               <div class="pe-2">
                 <div class="chart">
@@ -179,6 +167,9 @@ const DashBoard = () => {
               <div class="d-flex ">
                 <i class="material-symbols-rounded text-sm my-auto me-1">schedule</i>
                 <p class="mb-0 text-sm"> updated 4 min ago </p>
+              </div> */}
+              <div className="chart-wrapper" style={{ height: 320 }}>
+                <BookingApexChart height={320} />
               </div>
             </div>
           </div>
@@ -202,7 +193,7 @@ const DashBoard = () => {
           </div>
         </div> */}
       </div>
-      <div class="row mb-4">
+      {/* <div class="row mb-4">
         <div class="col-lg-8 col-md-6 mb-md-0 mb-4">
           <div class="card">
             <div class="card-header pb-0">
@@ -546,7 +537,7 @@ const DashBoard = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
 
     </div>
   )

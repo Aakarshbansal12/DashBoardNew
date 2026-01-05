@@ -6,7 +6,7 @@ import { v4 as uuid } from "uuid";
 
 const UpdateEquipment = () => {
     const { id } = useParams();
-
+    const [categories, setCategories] = useState([]);
     const [product, setProduct] = useState({
         name: "",
         daily_price: "",
@@ -31,6 +31,18 @@ const UpdateEquipment = () => {
             console.log("Error fetching product", error);
         }
     };
+
+    const fetchCategories = async () => {
+        try {
+            const res = await axiosInstance.get("/getAllCategory");
+            setCategories(res.data);
+        } catch (error) {
+            console.error("Error fetching categories:", error);
+        }
+    };
+    useEffect(() => {
+        fetchCategories();
+    }, []);
 
     useEffect(() => {
         if (id) fetchProduct();
@@ -70,7 +82,6 @@ const UpdateEquipment = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
 
-        // ---------- VALIDATE BASIC FIELDS BEFORE ANYTHING ----------
         if (
             !product.name.trim() ||
             !String(product.daily_price).trim() ||
@@ -82,8 +93,6 @@ const UpdateEquipment = () => {
             toast.error("All fields are required");
             return;
         }
-
-        // ---------- VALIDATE LABELS ----------
 
         for (let lbl of product.labels) {
             if (!String(lbl.label_name).trim()) {
@@ -112,14 +121,12 @@ const UpdateEquipment = () => {
             formData.append("power", product.power);
             formData.append("depth", product.depth);
 
-            // ---------- CORRECT LABEL APPEND ORDER ----------
             product.labels.forEach((label) => {
                 formData.append("label_id", label.uid);
                 formData.append("label_name", label.label_name);
                 formData.append("value", JSON.stringify(label.values));
             });
 
-            // ---------- IMAGES ----------
             newImages.forEach((img) => {
                 formData.append("image", img);
             });
@@ -137,25 +144,19 @@ const UpdateEquipment = () => {
     };
 
     const formatText = (value) => {
-        let cleaned = value.replace(/\s+/g, " "); // collapse multiple spaces → one space
-        cleaned = cleaned.trimStart();            // no starting space
+        let cleaned = value.replace(/\s+/g, " ");
+        cleaned = cleaned.trimStart();            
         return cleaned;
     };
 
-    // ---------------- INPUT HANDLERS ---------------- //
     const handleInputChange = (e) => {
         const { name, value } = e.target;
 
         let updatedValue = value;
-
-        // ----- Text Fields -----
         if (["name", "location"].includes(name)) {
             updatedValue = formatText(value);
         }
-
-        // ----- Number Fields -----
         if (["daily_price", "weekly_price", "monthly_price", "power", "depth"].includes(name)) {
-            // allow only digits
             updatedValue = value.replace(/[^0-9]/g, "");
         }
 
@@ -217,28 +218,26 @@ const UpdateEquipment = () => {
             ...prev,
             labels: [
                 ...prev.labels,
-                { uid: uuid(), label_name: "", values: [""] } // new label gets UUID
+                { uid: uuid(), label_name: "", values: [""] } 
             ]
         }));
     };
-
-    // ---------------- IMAGE HANDLERS ---------------- //
     const handleImageChange = (e) => {
-    const selectedFiles = Array.from(e.target.files);
+        const selectedFiles = Array.from(e.target.files);
 
-    const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
+        const allowedTypes = ["image/png", "image/jpeg", "image/webp"];
 
-    const validFiles = selectedFiles.filter(file =>
-        allowedTypes.includes(file.type)
-    );
+        const validFiles = selectedFiles.filter(file =>
+            allowedTypes.includes(file.type)
+        );
 
-    if (validFiles.length !== selectedFiles.length) {
-        toast.error("Only PNG, JPEG, and WEBP files are allowed!");
-    }
+        if (validFiles.length !== selectedFiles.length) {
+            toast.error("Only PNG, JPEG, and WEBP files are allowed!");
+        }
 
-    setNewImages(validFiles);
-    setPreviewImages(validFiles.map(file => URL.createObjectURL(file)));
-};
+        setNewImages(validFiles);
+        setPreviewImages(validFiles.map(file => URL.createObjectURL(file)));
+    };
 
 
     const handleDeleteOldImage = async (imageId) => {
@@ -283,6 +282,32 @@ const UpdateEquipment = () => {
                             </div>
                             <div className="card-body px-4 pb-4">
                                 <form onSubmit={handleSubmit}>
+                                    <div className="form-group mb-3">
+                                        <label
+                                            className="col-form-label fw-bold"
+                                            style={{ minWidth: "125px", textAlign: "left" }}
+                                        >
+                                            Select Category
+                                        </label>
+
+                                        <select
+                                            className="form-control border border-dark border-opacity-75 p-2"
+                                            style={{ width: "100%" }}
+                                            value={product.category_id}
+                                            onChange={(e) =>
+                                                setProduct({ ...product, category_id: e.target.value })
+                                            }
+                                        >
+                                            <option value="">Select Category</option>
+
+                                            {categories.map((cat) => (
+                                                <option key={cat.id} value={cat.id}>
+                                                    {cat.name}
+                                                </option>
+                                            ))}
+                                        </select>
+
+                                    </div>
                                     <div className="form-group mb-3">
                                         <label htmlFor="staticEmail" className="col-form-label fw-bold">Product Name</label>
                                         <input

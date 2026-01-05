@@ -17,7 +17,6 @@ const Privacy = () => {
     EditorState.createEmpty()
   );
 
-  // Handle input changes (title)
   const handleChange = (e) => {
     const { name, value } = e.target;
     let newValue = value.replace(/ {2,}/g, " ");
@@ -27,7 +26,6 @@ const Privacy = () => {
     }));
   };
 
-  // Handle editor changes (content)
   const handleEditorChange = (state) => {
     setEditorState(state);
     const htmlContent = draftToHtml(convertToRaw(state.getCurrentContent()));
@@ -100,7 +98,6 @@ const Privacy = () => {
 
             <div className="card-body px-4 pb-4">
               <form onSubmit={handleSubmit}>
-                {/* Title */}
                 <div className="form-group mb-3">
                   <label htmlFor="title" className="col-form-label fw-bold">
                     Title
@@ -116,7 +113,6 @@ const Privacy = () => {
                   />
                 </div>
 
-                {/* Content */}
                 <div className="form-group mb-3">
                   <label className="col-form-label fw-bold">Content</label>
                   <div className="border border-dark border-opacity-75 rounded p-2 bg-light">
@@ -130,7 +126,6 @@ const Privacy = () => {
                   </div>
                 </div>
 
-                {/* Submit Button */}
                 <button
                   type="submit"
                   className="btn btn-dark mt-3"

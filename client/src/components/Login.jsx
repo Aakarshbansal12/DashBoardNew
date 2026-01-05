@@ -33,11 +33,10 @@ const Login = () => {
     try {
       const response = await axiosInstance.post('/logIn', { email, password });
 
-      if (response.data.token) {
-        localStorage.setItem('token', response.data.token);
-        toast.success('Logged In Successfully');
+      if (response.data.SaveOtp) {
+        toast.success('OTP Send Successfully');
 
-        setTimeout(() => navigate('/dashboard'), 1500);
+        setTimeout(() => navigate('/verifyOTP'), 1500);
 
         return;
       } else {
@@ -74,8 +73,6 @@ const Login = () => {
 
               <div className="card-body">
                 <form className="text-start" onSubmit={handleLogin} autoComplete="on">
-
-                  {/* Email Input */}
                   <div className="input-group input-group-outline my-3">
                     <input
                       placeholder="Email"
@@ -136,7 +133,7 @@ const Login = () => {
                       className="btn bg-gradient-dark w-100 my-4 mb-2"
                       disabled={loading}
                     >
-                      {loading ? "Signing in..." : "Sign in"}
+                      {loading ? "Send OTP" : "Sign in"}
                     </button>
 
                   </div>

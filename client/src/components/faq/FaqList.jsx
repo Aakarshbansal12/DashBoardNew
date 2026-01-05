@@ -101,7 +101,7 @@ const FaqList = () => {
                                     <div>
                                         <button
                                             data-tooltip-id="addTip"
-                                            data-tooltip-content="Click to add a new category"
+                                            data-tooltip-content="Click to add a new FAQ"
                                             className="btn btn-success text-white"
                                             onClick={handleAdd}
                                         >
@@ -163,8 +163,6 @@ const FaqList = () => {
                                                                 {user.question}
                                                             </p>
                                                         </td>
-
-
                                                         <td>
                                                             <p
                                                                 className="text-xs text-secondary mb-0"
@@ -179,12 +177,11 @@ const FaqList = () => {
                                                                 {user.answer}
                                                             </p>
                                                         </td>
-
                                                         <td className="align-middle text-center">
                                                             <div className="d-flex justify-content-center gap-3">
                                                                 <button
                                                                     data-tooltip-id="addTip"
-                                                                    data-tooltip-content="View Category"
+                                                                    data-tooltip-content="View FAQ"
                                                                     onClick={() => { handleView(user.id) }}
                                                                     className="text-secondary font-weight-bold text-xs bg-transparent border-0"
                                                                 >
@@ -192,7 +189,7 @@ const FaqList = () => {
                                                                 </button>
                                                                 <button
                                                                     data-tooltip-id="addTip"
-                                                                    data-tooltip-content="Edit Category"
+                                                                    data-tooltip-content="Edit FAQ"
                                                                     onClick={() => { handleUpdate(user.id) }}
                                                                     className="text-secondary font-weight-bold text-xs bg-transparent border-0"
                                                                 >
@@ -200,7 +197,7 @@ const FaqList = () => {
                                                                 </button>
                                                                 <button
                                                                     data-tooltip-id="addTip"
-                                                                    data-tooltip-content="Delete Category"
+                                                                    data-tooltip-content="Delete FAQ"
                                                                     onClick={() => handleDelete(user.id)}
                                                                     className="text-secondary font-weight-bold text-xs bg-transparent border-0"
                                                                     style={{ cursor: "pointer" }}

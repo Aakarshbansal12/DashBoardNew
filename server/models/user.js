@@ -23,8 +23,9 @@ module.exports = function(sequelize, DataTypes) {
       defaultValue: ""
     },
     number: {
-      type: DataTypes.INTEGER,
-      allowNull: false
+      type: DataTypes.STRING(15),
+      allowNull: false,
+      defaultValue: ""
     },
     email: {
       type: DataTypes.STRING(255),
@@ -51,6 +52,15 @@ module.exports = function(sequelize, DataTypes) {
       type: DataTypes.ENUM('0','1'),
       allowNull: false,
       defaultValue: "1"
+    },
+    otp: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      defaultValue: 0
+    },
+    verifyotp: {
+      type: DataTypes.INTEGER,
+      allowNull: true
     }
   }, {
     sequelize,

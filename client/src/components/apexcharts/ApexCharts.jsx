@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Chart from "react-apexcharts";
-import { axiosInstance } from "./Config";
+import { axiosInstance } from "../Config";
 
 const ApexCharts = () => {
     const [chartData, setChartData] = useState({
@@ -32,8 +32,6 @@ const ApexCharts = () => {
             console.log("API DATA:", res.data);
 
             const { months, counts } = res.data;
-
-            // Convert "YYYY-MM" to "Jan", "Feb", etc.
             const monthNames = months.map((m) => {
                 const [year, month] = m.split("-");
                 return new Date(year, parseInt(month) - 1).toLocaleString("default", {

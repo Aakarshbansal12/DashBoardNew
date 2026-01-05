@@ -1,24 +1,25 @@
-var express = require('express');
-var router = express.Router();
+const express = require('express');
+const router = express.Router();
 const upload = require('../helper/helper')
-var user = require('../controller/userController');
-var admin = require('../controller/adminController')
-var token = require('../middleware/token')
-var category = require('../controller/categoryController')
-var product = require('../controller/productController')
-var promo = require('../controller/promoController')
-var booking = require('../controller/bookingController')
-var cms = require('../controller/cmsController')
-var contact = require('../controller/contactController')
-var news=require('../controller/newsController')
-var faq=require('../controller/faqController')
-var rating=require('../controller/ratingController')
-var mailer=require('../controller/smtpController')
+const user = require('../controller/userController');
+const admin = require('../controller/adminController')
+const token = require('../middleware/token')
+const category = require('../controller/categoryController')
+const product = require('../controller/productController')
+const promo = require('../controller/promoController')
+const booking = require('../controller/bookingController')
+const cms = require('../controller/cmsController')
+const contact = require('../controller/contactController')
+const news=require('../controller/newsController')
+const faq=require('../controller/faqController')
+const rating=require('../controller/ratingController')
+
 
 ////////// USER CONTROLLER /////////////////
 router.post('/signUp', user.signUp);
 router.post('/logIn', user.logIn);
-// router.use(token.token);
+router.post('/verifyOtp',user.verifyOtp)
+router.use(token.token);
 router.get('/getAllUser', user.getAllUsers)
 router.get('/getUser/:id', user.getUser)
 router.post('/updateStatus/:id', user.updateStatus)
@@ -32,6 +33,7 @@ router.post('/updateAdminPass', admin.updateAdminPassword);
 router.post('/updateAdmin', admin.updateAdmin);
 router.get('/dashboard', admin.dashboard);
 router.get('/userApexChart', admin.userApexChart);
+router.get('/bookingApexChart', admin.bookingApexChart);
 
 //////// CATEGORY CONTROLLER //////////////
 router.post('/addCategory', category.addCategory)
@@ -82,6 +84,7 @@ router.post('/deleteContact/:id',contact.deleteContact)
 
 //////// NEWS CONTROLLER //////////
 router.post('/addNews',news.addNews)
+router.post('/imageUpload',news.imageUpload)
 router.get('/getAllNews',news.getAllNews)
 router.get('/getNews/:id',news.getNews)
 router.post('/updateNews/:id',news.updateNews)

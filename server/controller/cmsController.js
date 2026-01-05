@@ -100,8 +100,6 @@ module.exports = {
             );
 
             let savedImages = [];
-
-            // STEP 2: Upload New Images
             if (req.files && req.files.image) {
                 let files = req.files.image;
 
@@ -111,8 +109,6 @@ module.exports = {
 
                 for (const file of files) {
                     const filePath = await helper.fileUpload(file, "cms");
-
-                    // Save each image in aboutus_image table
                     const img = await db.aboutus_image.create({
                         aboutus_id: cmsData.id,
                         image: filePath

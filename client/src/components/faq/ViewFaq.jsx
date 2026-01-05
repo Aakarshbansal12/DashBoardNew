@@ -42,21 +42,23 @@ const ViewFaq = () => {
                                     <form >
                                         <div className="form-group mb-3 px-4">
                                             <label htmlFor="staticEmail" className="col-form-label fw-bold">Question</label>
-                                            <input
+                                            <textarea
                                                 type="text"
                                                 readOnly
                                                 className="form-control border border-dark border-opacity-75 ps-3"
                                                 id="staticEmail"
+                                                rows={1}
                                                 value={users?.question}
                                             />
                                         </div>
                                         <div className="form-group mb-3 px-4">
                                             <label htmlFor="staticEmail" className="col-form-label fw-bold">Answer</label>
-                                            <input
+                                            <textarea
                                                 type="text"
                                                 readOnly
                                                 className="form-control border border-dark border-opacity-75 ps-3"
                                                 id="staticEmail"
+                                                rows={3}
                                                 value={users?.answer}
                                             />
                                         </div>

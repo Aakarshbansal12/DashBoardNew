@@ -38,6 +38,7 @@ import UpdateEquipment from './components/equipments/UpdateEquipment';
 import AddPromo from './components/promoCode/AddPromo';
 import AddNews from './components/news/AddNews';
 import AddFaq from './components/faq/AddFaq';
+import VerifyOtp from './components/VerifyOtp';
 
 
 const App = () => {
@@ -48,11 +49,14 @@ const App = () => {
 
         <Route path="/signUp" element={<SignUp />} />
         <Route path='/' element={<Login />} />
+        <Route path='/verifyOTP' element={<VerifyOtp />} />
         <Route element={<Layout />}>
           <Route path="/dashboard" element={<DashBoard />} />
+          
           <Route path="/userList" element={<Userlist />} />
           <Route path="/viewUser/:id" element={<ViewUser />} />
           <Route path="/updateUser/:id" element={<UpdateUser />} />
+
           <Route path="/updateAdmin" element={<UpdateAdmin />} />
           <Route path='/logOut' element={<Logout />} />
           <Route path='/adminPass' element={<UpdatePassword />} />

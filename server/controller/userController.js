@@ -43,6 +43,42 @@ module.exports = {
             return res.status(500).json({ error: "Internal server error" });
         }
     },
+    // logIn: async (req, res) => {
+    //     try {
+    //         const { email, password } = req.body;
+
+    //         const users = await db.user.findOne({
+    //             where: { email: email, role: '0' }
+    //         });
+
+    //         if (!users) {
+    //             return res.json({ message: 'email or password is incorrect' });
+    //         }
+
+    //         const isMatch = await bcrypt.compare(password, users.password);
+    //         if (!isMatch) {
+    //             return res.json({ message: 'email or password is incorrect' });
+    //         }
+
+    //         const token = jwt.sign({ id: users.id }, SECRET_KEY);
+
+    //         await mail.sendEmail({
+    //             to: "helo@yopmail.com",
+    //             subject: "User Logged In",
+    //             message: `User ${users.email} logged in successfully!`
+    //         });
+
+    //         return res.json({
+    //             message: 'Login Successful',
+    //             token
+    //         });
+
+    //     } catch (error) {
+    //         console.log("Login Error:", error);
+    //         return res.status(500).json({ error: "Internal server error" });
+    //     }
+    // },
+
     logIn: async (req, res) => {
         try {
             const { email, password } = req.body;
@@ -59,19 +95,18 @@ module.exports = {
             if (!isMatch) {
                 return res.json({ message: 'email or password is incorrect' });
             }
+            const otp = Math.floor(1000 + Math.random() * 9000);
+            const SaveOtp = await db.user.update({ otp: otp }, { where: { id: users.id } });
 
-            const token = jwt.sign({ id: users.id }, SECRET_KEY);
-
-            // 🔥 Send Login Email
-            await mail.sendEmail({
-                to: "helo@yopmail.com", 
-                subject: "User Logged In",
-                message: `User ${users.email} logged in successfully!`
-            });
+            // await mail.sendEmail({
+            //     to: "helo@yopmail.com",
+            //     subject: "OTP",
+            //     message: `OTP ${otp} to LogIn . Expires in 5 minutes`
+            // });
 
             return res.json({
-                message: 'Login Successful',
-                token
+                message: 'Email and Password are correct',
+                SaveOtp
             });
 
         } catch (error) {
@@ -79,19 +114,66 @@ module.exports = {
             return res.status(500).json({ error: "Internal server error" });
         }
     },
-    getAllUsers: async (req, res) => {
+    verifyOtp: async (req, res) => {
         try {
-            const data = await db.user.findAll({
-                where: {
-                    role: '1'
-                }
-            })
+            const { otp } = req.body;
 
-            return res.json(data);
+            const user = await db.user.findOne({ where: { otp } });
+
+            if (!user) {
+                return res.status(400).json({ message: "OTP invalid" });
+            }
+
+            const token = jwt.sign({ id: user.id }, SECRET_KEY);
+
+            await db.user.update(
+                { otp: 0, verifyotp: 1 },
+                { where: { id: user.id } }
+            );
+            // await mail.sendEmail({
+            //     to: "helo@yopmail.com",
+            //     subject: "User Logged In",
+            //     message: `User logged in successfully!`
+            // });
+            return res.json({
+                message: 'Login Successful',
+                token
+            });
 
         } catch (error) {
-            console.log(error, "error in getting All users")
+            console.log("Error in verifyOtp:", error);
+            return res.status(400).json({ message: "Invalid OTP" });
 
+        }
+    },
+
+    getAllUsers: async (req, res) => {
+        try {
+            let { page, limit } = req.query;
+
+            page = page ? parseInt(page) : 1;
+            limit = limit ? parseInt(limit) : 3;
+
+            const offset = (page - 1) * limit;
+
+            const { count, rows } = await db.user.findAndCountAll({
+                where: { role: '1' },
+                limit: limit,
+                offset: offset,
+                order: [['id', 'DESC']],
+            });
+
+            return res.json({
+                success: true,
+                totalUsers: count,
+                currentPage: page,
+                totalPages: Math.ceil(count / limit),
+                data: rows
+            });
+
+        } catch (error) {
+            console.log(error, "error in getting All users");
+            return res.status(500).json({ message: "Internal server error" });
         }
     },
     getUser: async (req, res) => {

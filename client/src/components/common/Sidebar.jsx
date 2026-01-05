@@ -102,10 +102,12 @@ const Sidebar = () => {
       <aside className="sidenav navbar navbar-vertical navbar-expand-xs border-radius-lg fixed-start ms-2  bg-white my-2" id="sidenav-main">
         <div className="sidenav-header">
           <i className="fas fa-times p-3 cursor-pointer text-dark opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
-          <a className="navbar-brand px-4 py-3 m-0" href=" https://demos.creative-tim.com/material-dashboard/pages/dashboard " target="_blank">
+          {/* <a className="navbar-brand px-4 py-3 m-0" href=" https://demos.creative-tim.com/material-dashboard/pages/dashboard " target="_blank"> */}
+          <div className='className="navbar-brand px-4 py-3 m-0'>
             <img src="../assets/img/logo-ct-dark.png" className="navbar-brand-img" width="26" height="26" alt="main_logo" />
-            <span className="ms-1 text-sm text-dark">Creative Tim</span>
-          </a>
+            <span className="ms-1 text-sm text-dark">EzrentUs</span>
+            </div>
+          {/* </a> */}
         </div>
         <hr className="horizontal dark mt-0 mb-2" />
         <div className="collapse navbar-collapse  w-auto " id="sidenav-collapse-main">

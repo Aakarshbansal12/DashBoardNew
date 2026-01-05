@@ -19,18 +19,23 @@ const AddCategory = () => {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
+
         if (name === "name") {
-            const sanitized = value.trimStart().replace(/\s+/g, ' ');
+            // Sanitize: trim + collapse multiple spaces into one
+            const sanitized = value
+                .trim()
+                .replace(/\s{2,}/g, ' '); // explicitly replace 2+ spaces with one
+
             setCategory(prev => ({
                 ...prev,
                 [name]: sanitized,
             }));
-            return;
+        } else {
+            setCategory(prevData => ({
+                ...prevData,
+                [name]: value,
+            }));
         }
-        setCategory((prevData) => ({
-            ...prevData,
-            [name]: value,
-        }));
     };
 
 

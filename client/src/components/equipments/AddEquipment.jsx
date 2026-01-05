@@ -16,7 +16,8 @@ const AddEquipment = () => {
     power: "",
     depth: "",
     category_id: "",
-    image: null
+    image: [],
+    preview: []
   })
 
   const fetchCategories = async () => {
@@ -36,9 +37,29 @@ const AddEquipment = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+
+    let sanitizedValue = value;
+
+    if (name === "name" || name === "location") {
+      sanitizedValue = value
+        .trim()
+        .replace(/\s{2,}/g, ' '); 
+    }
+    if (
+      name === "daily_price" ||
+      name === "weekly_price" ||
+      name === "monthly_price" ||
+      name === "depth" ||
+      name === "power"
+    ) {
+      sanitizedValue = value
+        .replace(/[^0-9.]/g, "")     // keep digits + decimal
+        .replace(/(\..*)\./g, "$1"); // allow only one decimal point
+    }
+
     setEquipment((prevData) => ({
       ...prevData,
-      [name]: value,
+      [name]: sanitizedValue,
     }));
   };
 
@@ -69,8 +90,6 @@ const AddEquipment = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    // VALIDATION
     if (
       !equipment.name.trim() ||
       !equipment.image || equipment.image.length === 0 ||
@@ -261,6 +280,7 @@ const AddEquipment = () => {
                               name="daily_price"
                               className="form-control border border-dark border-opacity-75 p-2"
                               style={{ width: "300px" }}
+                              value={equipment.daily_price} 
                               onChange={handleChange}
                             />
                           </div>
@@ -277,6 +297,7 @@ const AddEquipment = () => {
                               name="weekly_price"
                               className="form-control border border-dark border-opacity-75 p-2"
                               style={{ width: "300px" }}
+                              value={equipment.weekly_price}
                               onChange={handleChange}
                             />
                           </div>
@@ -296,6 +317,7 @@ const AddEquipment = () => {
                               name="monthly_price"
                               className="form-control border border-dark border-opacity-75 p-2"
                               style={{ width: "300px" }}
+                              value={equipment.monthly_price}
                               onChange={handleChange}
                             />
                           </div>
@@ -312,6 +334,7 @@ const AddEquipment = () => {
                               name="power"
                               className="form-control border border-dark border-opacity-75 p-2"
                               style={{ width: "300px" }}
+                              value={equipment.power}
                               onChange={handleChange}
                               placeholder='in Kw'
                             />
@@ -333,29 +356,51 @@ const AddEquipment = () => {
                               name="depth"
                               className="form-control border border-dark border-opacity-75 p-2"
                               style={{ width: "300px" }}
+                              value={equipment.depth}
                               onChange={handleChange}
                               placeholder='in meter'
                             />
                           </div>
                         </div>
 
-                        <div className="form-group mb-4 d-flex align-items-center ">
+                        <div className="form-group mb-4 d-flex align-items-center">
                           <label
                             className="form-label text-dark fw-bold mb-0"
-                            style={{ minWidth: "125px", textAlign: "left" }}
+                            style={{ minWidth: "125px" }}
                           >
                             Image
                           </label>
 
-                          <input
-                            accept="image/jpeg, image/png, image/webp"
-                            multiple
-                            type="file"
-                            name="image"
-                            className="form-control border border-dark border-opacity-75 p-2"
-                            style={{ width: "300px", padding: "10px" }}
-                            onChange={handleFileChange}
-                          />
+                          <div>
+
+                            {equipment.preview.length > 0 && (
+                              <div className="mb-2 d-flex gap-3 flex-wrap">
+                                {equipment.preview.map((src, index) => (
+                                  <img
+                                    key={index}
+                                    src={src}
+                                    alt="Preview"
+                                    style={{
+                                      width: "120px",
+                                      height: "120px",
+                                      objectFit: "cover",
+                                      borderRadius: "8px",
+                                      border: "1px solid #ccc",
+                                    }}
+                                  />
+                                ))}
+                              </div>
+                            )}
+                            <input
+                              accept="image/jpeg, image/png, image/webp"
+                              multiple
+                              type="file"
+                              name="image"
+                              className="form-control border border-dark border-opacity-75 p-2"
+                              style={{ width: "300px" }}
+                              onChange={handleFileChange}
+                            />
+                          </div>
                         </div>
                         <button
                           type="button"
